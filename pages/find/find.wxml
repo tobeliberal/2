@@ -1,0 +1,80 @@
+<!--pages/find/find.wxml-->
+
+<!-- <view wx:for="{{ all_node }}" wx:key="id">
+  <button bindtap="getNext" data-id="{{ item.id }}">{{item.name}}</button>
+</view> -->
+
+<!--pages/practice/practice.wxml-->
+<scroll-view scroll-x="true" style='width: 100%; white-space:nowrap;' scroll-left="{{showtab>3?100:0}}">
+
+<!-- tab -->
+
+<view class="tab">
+
+<view class="tab-nav" style='font-size:12px'>
+
+<view wx:for="{{tabnav}}" wx:key="id" style="min-width:{{1/tabnav.length*100}}%;max-width:{{1/tabnav.length*100}}%;text-align:center;height: 80rpx;background: #fff">{{item.name}}</view>
+
+<view>
+
+<view class="tab-line" style="width:{{100/tabnav.length}}%;transform:translateX({{100*currentTab}}%);"></view>
+
+</view>
+
+</view>
+
+</view>
+
+</scroll-view>
+
+<!-- 加载动画 -->
+<view class="title" ></view>
+<view class="box" wx:if="{{!load_aritcle}}">
+  <view class="circle-line1">
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+  </view>
+</view>
+
+<swiper current="{{currentTab}}" class="swiper-box" duration="300" style="height:850rpx" bindchange="bindChange">
+
+<swiper-item wx:for="{{tabnav}}" wx:key="id">
+  <!-- <text>{{ item.name }}</text> -->
+  <!-- 层级标题 -->
+  <!-- <view style="width: 100%;"> -->
+  <!-- <view wx:for="{{level_list}}" wx:key="id">
+    <view bindtap='jumpNode' data-info="{{item}}" data-index="{{index}}">
+    <text style="float:left; margin-right:8px;">{{item.name}}/</text>
+    </view>
+  </view> -->
+  <view wx:if="{{level_list.length>0}}">
+  <button  style="position: fixed;left:-20rpx;width:30rpx;height: 70rpx;text-align:left;background-color: transparent;" bindtap="getreturn" >
+  {{'<'}} 
+  </button>
+</view>
+<text>\n\n</text>
+<view wx:if="{{child_list.length==0}}">
+  <text style="color: burlywood;">还未添加内容，敬请期待...</text>
+</view>
+  <view wx:for="{{child_list}}" wx:key="id">
+  <view wx:if="{{item.name}}">
+    <button bindtap="getNextNode" data-info="{{item}}" style="width: auto;">{{item.name}}</button>
+    </view>
+    <view wx:elif="{{item.title}}">
+    <button bindtap="getComplete" data-id="{{item.id}}" style="width: auto;">{{item.title}}</button>
+    </view>
+    
+    <text>\n</text>
+  </view>
+
+</swiper-item>
+
+
+</swiper>
+

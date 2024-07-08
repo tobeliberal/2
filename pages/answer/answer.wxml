@@ -1,0 +1,166 @@
+<!-- 加载动画 -->
+<view class="title" ></view>
+<view class="box" wx:if="{{!load_questuin}}">
+  <view class="circle-line1">
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+  </view>
+</view>
+
+<!-- 已成功请求试题，但试题内容为空 -->
+<view wx:if="{{load_questuin & subjectList.length==0}}" style="color:burlywood;">试题还未录入，敬请期待...</view>
+
+<!-- 版本1：全部试题加载版本 真题/模拟卷-->
+<view wx:if="{{currentTab%2===0}}" >
+  <view style="position:sticky;top:0rpx;color: red;">
+    <block style="margin-block:auto ;">
+      <text>剩余时间：{{hours}}:{{minutes}}:{{seconds}}</text>
+    </block>
+  </view>
+  <swiper style="height: 100vh;" current="{{ jump_question_id }}" duration="300" >
+    <view wx:for="{{subjectList}}" wx:key="id" bindtap="getQuestionId" data-index="{{index}}" >
+    <swiper-item style="padding-top:50rpx;height:auto;">
+      <scroll-view style="height: 80vh;" scroll-y="true" bindscroll="scrolltoupper" scroll-top='{{ topNum }}'>
+        <!-- <view  class="top" catchtap='returnTop' hidden='{{ !cangotop }}'> -->
+      <text>{{index+1}}. {{item.title}}:\n</text>
+      <view wx:if="{{item.type==='l'}}">
+    <view wx:if="{{item.video_url!='' & item.video_url!='无'}}">
+    <text>听力材料：\n</text>
+    <video src="{{item.video_url}}"></video>
+    </view></view>
+      <view-item wx:for="{{item.choice}}" wx:key="index" wx:for-item='sub_item' wx:for-index='sub_index'>
+        <text>\n</text>
+        <view wx:if="{{item.choice.length>1 & !submit}}">
+          <!-- <button>{{item}}</button> -->
+          <button style="background-color: {{sub_index === item.checkBut? '#0090CF':''}};" bindtap="getChoice" data-userans="{{sub_item}}" data-rightans="{{item.answer}}" data-checkbut="{{sub_index}}" data-question_num="{{index}}" plain> {{sub_item}}</button>
+          </view> 
+          <view wx:elif="{{item.choice.length>1 & submit}}">
+          <button disabled="{{sub_index === item.checkBut? false:true}}" type="{{sub_index === item.checkBut? (item.correct === 1 ? 'primary' : 'warn') : ''}}" bindtap="getChoice" data-userans="{{sub_item}}" data-rightans="{{item.answer}}" data-checkbut="{{sub_index}}" data-question_num="{{index}}" plain> {{sub_item}}</button>
+        </view>
+    <view wx:elif="{{item.choice.length<=1}}">
+    <textarea style="margin-left: 5%;border-color: #aaa;border-width: 1rpx;"  placeholder="输入你的答案" auto-height="true" bindinput="answerInput" type="text" value="{{item.useranswer}}" disabled="{{submit?true:false}}"> </textarea>
+    <text>\n</text>
+    </view>
+  </view-item>
+     <!-- 交卷后显示讲解 -->
+    <!-- <text>---{{submit}}---</text> -->
+    <view wx:if="{{submit}}">
+    <!-- 讲解 -->
+    <view> 
+      <view wx:if="{{item.correct === 1}}" style="color: green;">答对了</view>
+      <view wx:if="{{item.correct === 2}}" style="color: red;">答错了</view>
+    <text style="color: green;">正确答案：{{item.answer}}</text>
+    <view class='divlive'></view>
+    <text>讲解：\n</text>
+    <textarea style="padding-left: 5%;" auto-height="true">{{item.analysis}}</textarea>
+    </view>
+    <!-- 视频讲解 -->
+    <view wx:if="{{item.video_url!='' & item.video_url!='无'}}">
+    <text>视频讲解：\n</text>
+    <video style="margin-left: 10%;" src="{{item.video_url}}"></video>
+    </view>
+      </view> 
+    <!-- </view> -->
+    </scroll-view>
+  
+    </swiper-item>
+    
+    </view>
+  </swiper>
+  <view  class="top" catchtap='returnTop' hidden='{{ cangotop }}'>⇧</view>
+</view>
+
+
+<!-- 版本二：一页一题版本 -->
+<!-- bindtouchstart="getpage" data-question_num="{{item.id}}" -->
+
+<view wx:else>
+
+<swiper style="height:1000rpx;" current="{{ jump_question_id }}" >
+<view wx:for="{{subjectList}}" wx:key="id" bindtap="getQuestionId" data-index="{{index}}">
+<swiper-item>
+  <scroll-view style="height: 80vh;" scroll-y="true" bindscroll="scrolltoupper" scroll-top='{{ topNum }}'>
+    <!-- <view bindtap="getNext" data-op ="hd"></view> -->
+    <text >{{index+1}}. {{item.title}}:</text>
+    <text>\n</text>
+    <view wx:if="{{item.type==='l'}}">
+    <view wx:if="{{item.video_url!='' & item.video_url!='无'}}">
+    <text>听力材料：\n</text>
+    <video src="{{item.video_url}}"></video>
+    </view></view>
+
+    <view wx:if="{{item.choice.length>1}}">
+      <view-item wx:for="{{item.choice}}" wx:key="index" wx:for-item='sub_item' wx:for-index="sub_index">
+        <text>\n</text>
+        <button disabled="{{item.correct != 0 & sub_index != item.checkBut? true:false}}" type="{{sub_index === item.checkBut? (item.correct === 1 ? 'primary' : 'warn') : ''}}" bindtap="getChoice" data-userans="{{sub_item}}" data-rightans="{{item.answer}}" data-checkbut="{{sub_index}}" data-question_num="{{index}}"  plain> {{sub_item}}</button>
+      </view-item>
+      </view>
+    <view wx:else>
+      <textarea auto-height="true" class="inputText" placeholder="输入你的答案" bindinput="answerInput" value="{{item.useranswer}}" disabled="{{item.correct != 0? true:false}}"></textarea>
+    </view>
+
+    <view wx:if="{{item.correct}}">
+    <!-- 讲解 -->
+    <view>
+      <text>\n</text>
+      <view wx:if="{{judge === 1}}" style="color: green;">答对了</view>
+      <view wx:if="{{judge === 2}}" style="color: red;">答错了</view>
+      <text style="color: green;">正确答案：{{item.answer}}</text>
+      <view style="position: sticky;bottom: 1%;color:#111111;">
+    <text>{{ msg }}</text>
+  </view>
+    <view class='divlive'></view>
+    <text>讲解：\n</text>
+    <textarea style="padding-left: 5%;" auto-height="true">{{item.analysis}}</textarea>
+    <!-- <text>{{item.video_url}}</text> -->
+    </view>
+    <!-- 视频讲解 -->
+    <view wx:if="{{item.video_url!='' & item.video_url!='无'}}">
+    <text>视频讲解：\n</text>
+    
+    <video src="{{item.video_url}}"></video>
+    <!-- 提示显示 -->
+
+    </view>
+    </view> 
+    </scroll-view>
+</swiper-item>
+</view>
+</swiper>
+<!-- <view wx:if="{{judge === 1}}" style="color: green;">答对了</view>
+<view wx:if="{{judge === 2}}" style="color: red;">答错了</view> -->
+
+<!-- 
+<view wx:for="{{subjectList}}" wx:key="id">
+  <view wx:if="{{item.id === subject_id}}"> -->
+    <!-- <text>{{item.id}}. {{item.title}}:</text>
+    <text>\n</text>
+    <view-item wx:for="{{item.choice}}" wx:key="index" wx:for-item='sub_item'>
+      <text>\n</text>
+      <button type="{{ index === checkBut ? (judge === 1 ? 'primary' : 'warn') : ''}}" bindtap="getChoice" data-userans="{{sub_item}}" data-rightans="{{item.right_answer}}" data-checkbut="{{index}}" plain> {{sub_item}}</button>
+    </view-item> -->
+    <view  class="top" catchtap='returnTop' hidden='{{ cangotop }}'>⇧</view>
+</view>
+
+<view class='button-box'>
+<view wx:if="{{currentTab%2===0}}">
+<button disabled="{{submit? true:false}}" bindtap="submit_papers" data-op="点击" class="next-button" style="width: 30%;" >交卷</button>
+</view>
+<button  class='previous-button' style="width: 40%;" bindtap="gotoList">答题情况</button>
+</view>
+
+
+
+<!-- <view wx:if="{{subject_id > subjectList.length}}" class="end-view" style="position:fixed;align-items: center;">
+<view>答题结束</view>
+<button bindtap="gotopractice" style="top: 100rpx;">回到答题首页</button>
+</view> -->
+
+
+

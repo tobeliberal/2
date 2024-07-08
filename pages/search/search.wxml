@@ -1,0 +1,65 @@
+ <!--搜索框  -->
+ <view class="weui-search-bar">
+  <view class="weui-search-bar__form">
+    <!--点击之后，出现input框  -->
+    <view class="weui-search-bar__box">
+      <icon class="weui-icon-search_in-box" type="search" size="14"></icon>
+      <input type="text" class="weui-search-bar__input" placeholder="搜索" value="{{inputVal}}" focus="{{inputShowed}}" bindinput="inputTyping" />
+      <!--输入款字数大于0，则显示清除按钮  -->
+      <view class="weui-icon-clear" wx:if="{{inputVal.length > 0}}" bindtap="clearInput">
+        <icon type="clear" size="14"></icon>
+      </view>
+    </view>
+    <!--没点击之前，只是一些文字和图标  -->
+    <label class="weui-search-bar__label" hidden="{{inputShowed}}" bindtap="showInput">
+      <icon class="weui-icon-search" type="search" size="14"></icon>
+      <view class="weui-search-bar__text">搜索</view>
+    </label>
+  </view>
+  <!--动态出现的“取消”键  -->
+  <view class="weui-search-bar__cancel-btn" hidden="{{!inputShowed}}" bindtap="hideInput">取消</view>
+</view>
+
+
+  <!-- 搜索结果显示框 -->
+  <scroll-view wx:if="{{focus}}" class="scrollview" scroll-y="true" style="padding: 5% 2% 2% 2%;">
+ <!-- <view wx:for="{{word_info.data.entries}}" wx:key="entry">
+    
+    <view class="scrollItem">
+      <!-- <navigator class="font1" space="nbsp" url="/pages/word/word?keyword={{item.show}}" open-type="navigate">  {{item.show}}  :\n</navigator>
+    <text class="font1"space="nbsp"> {{item.show}}  :\n </text>
+    <text class="font2"space="nbsp"> {{item.explain}}   </text>
+    </view> 
+</view> -->
+<view style="padding-bottom: 1%;background-color: #eee;margin-right: 5%;">
+<text>{{inputVal}}</text>
+</view>
+<text> \n翻译：</text>
+<view wx:if="{{word_info.web_trans}}">
+
+<view wx:for="{{word_info.web_trans['web-translation']}}" wx:key="key">
+  <text style="color: green;">{{item.key}}</text>
+  <view wx:for="{{item.trans}}" wx:key="index">
+  <text>{{item.value}}</text>
+  </view>
+  <text>\n</text>
+  <!-- </view> -->
+</view>
+</view>
+<view wx:if="{{ word_info.fanyi }}">
+<view style="color:green;"><text>{{word_info.fanyi.tran}}</text></view>
+<text>\n</text>
+<view wx:for="{{word_info.fanyi.jaTransPjm}}" wx:key="index">
+  <view wx:if="{{item.pjm}}">
+  <text>片假名：{{item.pjm}}  词语：{{item.word}}</text></view>
+  <view wx:else>
+  <text>{{item.word}}</text>
+  </view>
+</view>
+</view>
+
+  </scroll-view>
+  <view wx:if="{{inputVal}}">
+<text style="position: absolute;font-size:small;color: #aaa;left: 1%;padding-top: 8%;">数据由网易有道提供</text>
+</view>
+

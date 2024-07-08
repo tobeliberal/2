@@ -1,0 +1,38 @@
+<!-- index.wxml -->
+<view class="container">
+  <!-- 头部区域，包含头像和昵称输入框 -->
+  <view class="header">
+    <button class="avatar-button" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+      <image class="avatar-image" src="{{avatarUrl}}" mode="cover"></image>
+    </button>
+    <input class="name-input" placeholder="请输入昵称" bindinput="nameInput"/>
+  </view>
+
+  <!-- 信息展示区 -->
+  <view class="info-section">
+    <view class="info-row">
+      <text class="info-label">学号：</text>
+      <text class="info-value">{{mysql_info.student_id}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">姓名：</text>
+      <text class="info-value">{{mysql_info.username}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">性别：</text>
+      <text class="info-value">{{mysql_info.user_sex}}</text>
+    </view>
+  </view>
+
+  <!-- 状态区 -->
+  <view class="status-section">
+    <button class="register-button" bindtap="inputUserInfo" disabled="{{mysql_info.student_id.length > 0}}">注册</button>
+    <text class="status-message">{{mysql_info.student_id.length > 0 ? '已登录' : '已注册用户请点击头像登录'}}</text>
+  </view>
+
+  <!-- 操作区 -->
+  <view class="actions-section">
+    <button class="wrong-button" bindtap="getWrong">错题集</button>
+    <text class="message" style="color:{{message_color}};">{{message}}</text>
+  </view>
+</view>

@@ -1,0 +1,78 @@
+/* pages/handPaper/handPaper.wxss *//* pages/list/list.wxss */
+.grid-list{
+  display: flex;
+  flex-wrap: wrap;
+  border-left: 1rpx solid #ffffff;
+  border-top: 25rpx solid #ffffff;
+}
+.grid-item{
+  display: flex;
+  width: 20%;
+  height: 100rpx;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 1rpx solid #ffffff;
+  border-bottom: 1rpx solid #ffffff;
+  box-sizing: border-box;
+}
+
+.grid-item image{
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 5rpx;
+}
+
+.grid-item text{
+  font-size: 40rpx;
+  margin-top: -70rpx;
+  color:black;
+}
+
+.line { 
+ 
+  width: 100%; 
+ 
+  height: 15px; 
+ 
+  background-color: #ffffff; 
+ 
+  margin-top: 1px; 
+ 
+ } 
+
+ /* 单选按钮样式*/
+radio .wx-radio-input {
+  width: 40rpx;
+  height: 40rpx;
+  border: 4rpx solid #8C8C8C;/* 外圈边框，默认灰色，即未选中状态*/
+  border-radius: 50%;
+  background: none;
+}
+/*单选按钮选中后内部样式*/
+radio .wx-radio-input.wx-radio-input-checked {
+  border: 4rpx solid #00A0E9 !important;/* 外圈边框，选中状态颜色*/
+  background-color: white !important;/* 外圈边框与内圈实心圆间的内容的颜色，不设置就默认是上面的绿色*/
+}
+/*单选按钮选中后内部中心*/
+radio .wx-radio-input.wx-radio-input-checked::before {
+  width: 60%;
+  height: 60%;
+  background: #e9da00;/* 内圈实心圆选中状态颜色*/
+  border-radius: 50%;
+  content: '';/* 隐藏✔️*/
+  transform: translate(-50%, -50%) scale(1);
+  -webkit-transform: translate(-50%, -50%) scale(1);
+}
+
+.score-text{
+  font-size: 40rpx;
+  text-align: center;
+  display: block;
+  /* width: 100%;
+  height: 50px; */
+  border-radius: 50%;
+  /* position: absolute; */
+  padding-top: calc(30% - 25px);
+  /* left: calc(50% - 40px); */
+}

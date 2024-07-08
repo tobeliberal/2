@@ -1,0 +1,4 @@
+/* pages/word/word.wxss */
+.font1{
+  color:#33aa33;
+}

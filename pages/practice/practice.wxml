@@ -1,0 +1,77 @@
+<!--pages/practice/practice.wxml-->
+
+
+
+<scroll-view scroll-x="true" style='width: 100%; white-space:nowrap; ' scroll-left="{{showtab>3?100:0}}">
+<!-- tab -->
+
+<view class="tab">
+
+<view class="tab-nav" style='font-size:12px'>
+
+<view wx:for="{{tabnav.tabitem}}" wx:key="id" bindtap="setTab" data-tabindex="{{index}}" style="min-width:25%;max-width:25%;text-align:center;height: 80rpx;background: #fff;border-bottom:{{showtab>4?'1rpx solid #ddd;':''}}">{{item.name}}</view>
+
+<view>
+
+<!-- <view class="tab-line" style="width:{{100/tabnav.tabnum}}%;transform:translateX({{100*showtab}}%);"></view> -->
+<view class="tab-line" style="width:25%;transform:translateX({{100*showtab}})"></view>
+
+</view>
+
+</view>
+
+</view>
+
+</scroll-view>
+
+<!-- 加载动画 -->
+<view class="title" ></view>
+<view class="box" wx:if="{{!load_node}}">
+  <view class="circle-line1">
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+  </view>
+</view>
+
+<swiper current="{{currentTab}}" class="swiper-box" duration="100" style="height:950rpx" bindchange="bindChange">
+
+<swiper-item wx:for="{{tabnav.tabitem}}" wx:key="id">
+  <!-- <view >
+  <view wx:for="{{level_list}}" wx:key="id"> 
+    <view bindtap='jumpNode' data-info="{{item}}" data-index="{{index}}">
+    <text style="float:left; margin-right:8px;">{{item.name}}/</text>
+    
+    </view>
+</view> -->
+
+<!-- 垂直滑动界面  -->
+<scroll-view style="height: 80vh;" scroll-y="true" bindscroll="scrolltoupper" scroll-top='{{ topNum }}'>
+<view wx:if="{{level_list.length>0}}">
+  <button  style="position: fixed;left:-20rpx;width:30rpx;height: 70rpx;background-color: transparent;color: {{level_list.length>0?'black':'transparent'}};" bindtap="getreturn" >
+  {{'<'}} 
+  </button>
+</view>
+<text>\n\n</text>
+
+
+<view wx:if="{{child_list.length==0}}">
+  <text style="color: burlywood;">还未添加内容，敬请期待...</text>
+</view>
+<view wx:else>
+  <view wx:for="{{child_list}}" wx:key="id">
+  <button style="width: auto;" bindtap="getAnswer" data-info="{{item}}">{{item.name}}</button>
+  <text>\n</text>
+  </view>
+</view>
+</scroll-view>
+</swiper-item>
+
+
+</swiper>
+

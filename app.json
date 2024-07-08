@@ -1,0 +1,44 @@
+{
+  "pages":[
+    "pages/search/search",
+    "pages/practice/practice",
+    "pages/find/find",
+    "pages/index/index",
+    "pages/logs/logs",
+    "pages/answer/answer",
+    "pages/register/register",
+    "pages/list/list",
+    "pages/wrong/wrong",
+    "pages/article/article",
+    "pages/handPaper/handPaper"
+  ],
+  "window":{
+    "backgroundTextStyle":"light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "科大日语通",
+    "navigationBarTextStyle":"black",
+    "enablePullDownRefresh": true
+  },
+  "tabBar": {
+    "list":[
+      {"pagePath":"pages/search/search",
+    "text":"搜索",
+    "iconPath":"/images/搜索2.png",
+    "selectedIconPath":"/images/搜索.png"},
+    {"pagePath":"pages/practice/practice",
+      "text":"练习",
+      "iconPath":"/images/家长_练习.png",
+      "selectedIconPath":"/images/练习_.png"},
+    {"pagePath":"pages/find/find",
+      "text":"发现",
+      "iconPath":"/images/发现2.png",
+      "selectedIconPath":"/images/发现.png"},
+    {"pagePath":"pages/index/index",
+      "text":"我的",
+      "iconPath":"/images/我的2.png",
+      "selectedIconPath":"/images/我的.png"}
+      ]}
+  ,
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

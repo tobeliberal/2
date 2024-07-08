@@ -1,0 +1,35 @@
+<!-- 加载动画 -->
+<view class="title" ></view>
+<view class="box" wx:if="{{!load_aritcle}}">
+  <view class="circle-line1">
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+    <text></text>
+  </view>
+</view>
+
+
+<view wx:for="{{article}}" wx:key="id" style="width: 90%;padding-left: 5%;">
+
+<text style="color: #888888;font-size: larger;">{{item.title}} \n</text>
+  <view class='divlive'></view>
+  <view wx:if="{{item.video_url}}">
+  <video src="{{item.video_url}}" style="width: 100%;">item.video_url</video>
+  </view>
+  <view wx:for="{{article_lst}}" wx:key="index" style="padding-top: 5%;">
+    <text selectable decode wx:if="{{item[0]==='text'}}" class="page-title">{{item[1]}}</text>
+    <view wx:elif="{{item[0]==='image_path'}}">
+      <image class='image' id='image' src="{{item[1]}}" style='height:auto;width:100%' mode='widthFix'></image>
+    </view>
+
+  </view >
+  <view wx:if="{{item.analysis}}">
+  <text>\n讲解：\n</text>
+  <text>{{item.analysis}}</text>
+  </view>
+  </view>

@@ -1,0 +1,9 @@
+<!--pages/word/word.wxml-->
+<!-- <text>pages/word/word.wxml</text> -->
+
+<view wx:for="{{word_info.data.entries}}" wx:key="entry">
+    <view>
+    <text class="font1"space="nbsp"> {{item.show}}  :\n </text>
+    <text space="nbsp"> {{item.explain}} \n\n</text>
+    </view> 
+</view>

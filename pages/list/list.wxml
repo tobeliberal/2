@@ -1,0 +1,36 @@
+<!--pages/list/list.wxml-->
+<!-- <canvas type="2d" id="myCanvas"></canvas> -->
+
+<view>
+  <text>答题情况\n</text>
+  <!-- <text style="font-size: small;color: #aaa;margin-left: 50%;">点击题号即可跳转到目标题目</text> -->
+  <text wx:if="{{submit}}" style="margin-left: 60%;position: fixed;">得分：{{score}}</text>
+</view>
+<view class="line"></view> 
+<!--  未答  正确  错误 -->
+<view class='grid-list' >
+<view  wx:for="{{subjectList}}" wx:key="id">
+  <!-- <view class="grid-item"> -->
+    <view wx:if="{{currentTab%2===1 | submit}}" class="grid-item">
+  <!-- <button class="grid-item" wx:if="{{item.correct===2}}" style="width:20%;background: url(https://s1.ax1x.com/2022/12/18/zbqWGV.png);background-size: cover;"     bindtap='getClickQuestion' data-question_id="{{index}}"> -->
+    
+      <button wx:if="{{item.correct===2}}"  bindtap='getClickQuestion' data-question_id="{{index}}">
+    <image src="/images/test3/red_circle.png" data-question_id="{{index}}"></image><text data-question_id="{{index}}">{{index+1}}</text>
+    </button>
+    <button wx:elif="{{item.correct===1}}"  bindtap='getClickQuestion' data-question_id="{{index}}"><image src="/images/test3/green_circle.png" data-question_id="{{index}}"></image><text data-question_id="{{index}}">{{index+1}}</text></button>
+
+    <button  wx:else   bindtap='getClickQuestion' data-question_id="{{index}}"><image src="/images/test3/grey_circle.png" data-question_id="{{index}}"></image><text data-question_id="{{index}}">{{index+1}}</text></button>
+    </view>
+
+    <view wx:else class="grid-item"> 
+      <button  wx:if="{{item.correct}}" bindtap='getClickQuestion' data-question_id="{{index}}"><image src="/images/test3/blue_circle.png" data-question_id="{{index}}"></image>
+      <text data-question_id="{{index}}">{{index+1}}</text>
+      </button>
+      <button  wx:else bindtap='getClickQuestion' data-question_id="{{index}}">
+        <image src="/images/test3/grey_circle.png" data-question_id="{{index}}"></image>
+          <text data-question_id="{{index}}">{{index+1}}</text>
+      </button>
+  </view>
+  <!-- </view> -->
+</view>
+</view>

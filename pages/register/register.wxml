@@ -1,0 +1,66 @@
+<!--pages/register/register.wxml-->
+
+<!--pages/login/login.wxml-->
+<view class="container"> 
+
+<view class="login-icon"> 
+
+<image class="login-img" src="/images/注册.png"></image> 
+
+</view> 
+<view class="login-from"> 
+
+
+ 
+
+<!--学号-->
+
+<view class="inputView"> 
+
+ <image class="nameImage" src="/images/学号管理.png"></image> 
+
+ <label class="loginLab">学号</label> 
+
+ <input class="inputText" placeholder="请输入学号"  bindinput="idInput" /> 
+
+</view> 
+
+<view class="line"></view> 
+
+ 
+
+<!--姓名-->
+
+<view class="inputView"> 
+
+ <image class="keyImage" src="/images/姓名.png"></image> 
+
+ <label class="loginLab">姓名</label> 
+
+ <input class="inputText" placeholder="请输入姓名" bindinput="nameInput" /> 
+
+</view> 
+<view class="line"></view> 
+
+<view class="inputView"> 
+
+<image class="keyImage" src="/images/性别.png"></image> 
+
+<label class="loginLab">性别
+<picker class="sexPicker" value="{{index}}" range="{{sex_list}}" bindchange="sexInput">
+<view>{{sex}}</view>
+</picker></label> 
+<!-- <input class="inputText" placeholder="请输入性别" list="cxxx" bindinput="sexInput" />  -->
+</view> 
+
+<view style="color:{{message_color}};">{{message}}</view>
+
+<!--按钮-->
+
+<view class="loginBtnView"> 
+
+ <button class="loginBtn"  size="{{primarySize}}" loading="{{loading}}" plain="{{plain}}" disabled="{{disabled}}" bindtap="confirm_Registration" >确认信息</button> 
+
+</view>
+</view>
+</view>
