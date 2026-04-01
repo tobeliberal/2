@@ -1,10 +1,7 @@
 // pages/handPaper/handPaper.js
 var app = getApp();
 Page({
-
-  /**
-   * 页面的初始数据
-   */
+  /* 页面的初始数据*/
   data: {
     subjectList:[],
     currentTab:0,
@@ -13,7 +10,6 @@ Page({
     total_score:0,
     time_interval:''
   },
-
   // 获取做题时长
   getTimeInterval(){
     console.log('----getTimeInterval---执行')

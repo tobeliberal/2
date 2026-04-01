@@ -12,11 +12,9 @@
     <text></text>
   </view>
 </view>
-
-
 <view wx:for="{{article}}" wx:key="id" style="width: 90%;padding-left: 5%;">
 
-<text style="color: #888888;font-size: larger;">{{item.title}} \n</text>
+<text style="color: #0cf789;font-size: larger;">{{item.title}} \n</text>
   <view class='divlive'></view>
   <view wx:if="{{item.video_url}}">
   <video src="{{item.video_url}}" style="width: 100%;">item.video_url</video>

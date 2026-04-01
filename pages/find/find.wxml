@@ -69,12 +69,8 @@
     <view wx:elif="{{item.title}}">
     <button bindtap="getComplete" data-id="{{item.id}}" style="width: auto;">{{item.title}}</button>
     </view>
-    
     <text>\n</text>
   </view>
-
 </swiper-item>
-
-
 </swiper>
 
